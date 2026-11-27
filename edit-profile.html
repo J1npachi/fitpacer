@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fit Pacer — Edit Profile</title>
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="edit-profile.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">FIT<span>PACER</span></div>
+    <nav class="sidebar-nav">
+      <a href="home.html" class="nav-item"><span class="icon">🏠</span> Home</a>
+      <a href="activity-log.html" class="nav-item"><span class="icon">➕</span> Record</a>
+      <a href="notification.html" class="nav-item"><span class="icon">🔔</span> Notifications</a>
+      <a href="search.html" class="nav-item"><span class="icon">🔍</span> Search</a>
+      <a href="profile.html" class="nav-item active"><span class="icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="settings.html" class="nav-item"><span class="icon">⚙️</span> Settings</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header fade-up fade-up-1">
+      <a href="profile.html" class="back-btn">←</a>
+      <h1 class="page-title">Edit Profile</h1>
+    </div>
+
+    <div class="edit-layout">
+      <!-- Avatar -->
+      <div class="avatar-section fade-up fade-up-2">
+        <div class="edit-avatar">
+          <img src="bb88f683-3d84-438d-858a-8c692d721826.jpg" alt="Cyril" onerror="this.style.display='none'" />
+        </div>
+        <button class="change-photo-btn">✏️ Change Photo</button>
+      </div>
+
+      <!-- Form -->
+      <div class="edit-form card fade-up fade-up-3">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" value="Cyril Mandin" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" value="cyril.mandin@hcdc.edu.ph" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" value="09487971164" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date of Birth</label>
+          <input type="text" class="form-input" value="March 30, 2007" />
+        </div>
+
+        <button class="btn btn-primary btn-full save-btn" onclick="saveChanges()">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function saveChanges() {
+      window.location.href = 'profile.html';
+    }
+  </script>
+</body>
+</html>

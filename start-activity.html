@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fit Pacer — Start Activity</title>
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="start-activity.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">FIT<span>PACER</span></div>
+    <nav class="sidebar-nav">
+      <a href="home.html" class="nav-item"><span class="icon">🏠</span> Home</a>
+      <a href="activity-log.html" class="nav-item active"><span class="icon">➕</span> Record</a>
+      <a href="notification.html" class="nav-item"><span class="icon">🔔</span> Notifications</a>
+      <a href="search.html" class="nav-item"><span class="icon">🔍</span> Search</a>
+      <a href="profile.html" class="nav-item"><span class="icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="settings.html" class="nav-item"><span class="icon">⚙️</span> Settings</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header fade-up fade-up-1">
+      <a href="activity-log.html" class="back-btn">←</a>
+      <h1 class="page-title">Start Activity</h1>
+      <div class="view-tabs">
+        <a href="map.html" class="tab-btn">Map</a>
+        <button class="tab-btn active">Stopwatch</button>
+      </div>
+    </div>
+
+    <div class="activity-tracker fade-up fade-up-2">
+      <!-- Time Card -->
+      <div class="tracker-card card">
+        <div class="tracker-label">Time</div>
+        <div class="tracker-time" id="timerDisplay">00:00:00</div>
+        <div class="speed-section">
+          <div class="speed-value" id="speedVal">0</div>
+          <div class="speed-sub">Top speed: <span id="topSpeedVal">0</span> km/h</div>
+          <div class="speed-avg">Average: <span id="avgVal">0</span></div>
+        </div>
+      </div>
+
+      <!-- Distance Card -->
+      <div class="tracker-card card">
+        <div class="tracker-label">Distance</div>
+        <div class="tracker-dist" id="distDisplay">00.00</div>
+        <div class="tracker-unit">Kilometers</div>
+      </div>
+    </div>
+
+    <!-- Stop Button -->
+    <div class="control-row fade-up fade-up-3">
+      <button class="stop-btn" id="stopBtn" onclick="toggleActivity()">
+        <span id="stopIcon">⏹</span>
+      </button>
+      <p class="control-hint" id="controlHint">Tap to stop activity</p>
+    </div>
+  </main>
+
+  <script>
+    let running = false;
+    let seconds = 0;
+    let interval = null;
+
+    function toggleActivity() {
+      if (!running) {
+        running = true;
+        document.getElementById('stopBtn').classList.add('active');
+        document.getElementById('stopIcon').textContent = '⏹';
+        document.getElementById('controlHint').textContent = 'Tap to stop activity';
+        interval = setInterval(() => {
+          seconds++;
+          updateTimer();
+        }, 1000);
+      } else {
+        running = false;
+        clearInterval(interval);
+        document.getElementById('stopBtn').classList.remove('active');
+        document.getElementById('stopIcon').textContent = '▶';
+        document.getElementById('controlHint').textContent = 'Tap to resume';
+        setTimeout(() => { window.location.href = 'activity-summary.html'; }, 300);
+      }
+    }
+
+    function updateTimer() {
+      const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+      const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+      const s = (seconds % 60).toString().padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${h}:${m}:${s}`;
+    }
+
+    // Auto-start on load
+    toggleActivity();
+  </script>
+</body>
+</html>

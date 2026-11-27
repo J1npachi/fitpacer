@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fit Pacer — Map</title>
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="map.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">FIT<span>PACER</span></div>
+    <nav class="sidebar-nav">
+      <a href="home.html" class="nav-item"><span class="icon">🏠</span> Home</a>
+      <a href="activity-log.html" class="nav-item active"><span class="icon">➕</span> Record</a>
+      <a href="notification.html" class="nav-item"><span class="icon">🔔</span> Notifications</a>
+      <a href="search.html" class="nav-item"><span class="icon">🔍</span> Search</a>
+      <a href="profile.html" class="nav-item"><span class="icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="settings.html" class="nav-item"><span class="icon">⚙️</span> Settings</a>
+    </div>
+  </aside>
+
+  <main class="map-main">
+    <!-- Map Controls Overlay -->
+    <div class="map-controls fade-up fade-up-1">
+      <div class="map-top-bar">
+        <a href="activity-log.html" class="back-btn map-back">←</a>
+        <h2 class="map-title">Live Map</h2>
+        <div class="view-tabs">
+          <button class="tab-btn active">Map</button>
+          <a href="start-activity.html" class="tab-btn">Stopwatch</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fake Map Background -->
+    <div class="map-bg">
+      <div class="map-timer-overlay fade-up fade-up-2">
+        <div class="mt-label">Time</div>
+        <div class="mt-time" id="mapTimer">00:00:01</div>
+      </div>
+    </div>
+
+    <!-- Bottom Stats HUD -->
+    <div class="map-hud fade-up fade-up-3">
+      <div class="hud-item">
+        <span class="hud-icon">📍</span>
+        <span class="hud-val">00.00</span>
+        <span class="hud-lbl">Distance</span>
+      </div>
+      <div class="hud-stop">
+        <button class="stop-btn" onclick="stopActivity()">⏹</button>
+      </div>
+      <div class="hud-item">
+        <span class="hud-icon">❤️</span>
+        <span class="hud-val">101</span>
+        <span class="hud-lbl">BPM</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let seconds = 1;
+    setInterval(() => {
+      seconds++;
+      const h = Math.floor(seconds / 3600).toString().padStart(2,'0');
+      const m = Math.floor((seconds % 3600) / 60).toString().padStart(2,'0');
+      const s = (seconds % 60).toString().padStart(2,'0');
+      document.getElementById('mapTimer').textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    function stopActivity() {
+      window.location.href = 'activity-summary.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fit Pacer — Activity Summary</title>
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="activity-summary.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">FIT<span>PACER</span></div>
+    <nav class="sidebar-nav">
+      <a href="home.html" class="nav-item"><span class="icon">🏠</span> Home</a>
+      <a href="activity-log.html" class="nav-item active"><span class="icon">➕</span> Record</a>
+      <a href="notification.html" class="nav-item"><span class="icon">🔔</span> Notifications</a>
+      <a href="search.html" class="nav-item"><span class="icon">🔍</span> Search</a>
+      <a href="profile.html" class="nav-item"><span class="icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="settings.html" class="nav-item"><span class="icon">⚙️</span> Settings</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header fade-up fade-up-1">
+      <a href="home.html" class="back-btn">←</a>
+      <h1 class="page-title">Activity Summary</h1>
+    </div>
+
+    <div class="summary-layout">
+      <!-- Summary Banner -->
+      <div class="summary-banner card fade-up fade-up-2">
+        <h2 class="summary-banner-title">Activity Summary</h2>
+        <p class="summary-banner-sub">Here you can check your activity summary.</p>
+        <div class="summary-highlights">
+          <div class="sh-item">
+            <span class="sh-icon">⚡</span>
+            <span class="sh-val">564</span>
+            <span class="sh-lbl">calorie</span>
+          </div>
+          <div class="sh-item">
+            <span class="sh-icon">📍</span>
+            <span class="sh-val">15.0</span>
+            <span class="sh-lbl">km</span>
+          </div>
+          <div class="sh-item">
+            <span class="sh-icon">❤️</span>
+            <span class="sh-val">112.3</span>
+            <span class="sh-lbl">BPM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Table -->
+      <div class="stats-table card fade-up fade-up-3">
+        <h3 class="section-title" style="margin-bottom:20px;">Your Stats</h3>
+        <div class="stat-row">
+          <span class="sr-label">Distance</span>
+          <span class="sr-value">15.0 km</span>
+        </div>
+        <div class="stat-row">
+          <span class="sr-label">Avg Pace</span>
+          <span class="sr-value">6'15"/km</span>
+        </div>
+        <div class="stat-row">
+          <span class="sr-label">Fastest Pace</span>
+          <span class="sr-value">4'20"/km</span>
+        </div>
+        <div class="stat-row">
+          <span class="sr-label">Running Time</span>
+          <span class="sr-value">1:33:45</span>
+        </div>
+        <div class="stat-row">
+          <span class="sr-label">Total Calories</span>
+          <span class="sr-value">141.50 kcal</span>
+        </div>
+        <div class="stat-row">
+          <span class="sr-label">Avg Cadence</span>
+          <span class="sr-value">160 spm</span>
+        </div>
+      </div>
+
+      <a href="home.html" class="btn btn-primary btn-full back-home-btn fade-up fade-up-4">
+        Back to Home
+      </a>
+    </div>
+  </main>
+
+</body>
+</html>
