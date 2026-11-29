@@ -1,111 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fit Pacer — Home</title>
-  <link rel="stylesheet" href="shared.css" />
-  <link rel="stylesheet" href="home.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home | FitPacer</title>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="sidebar-logo">FIT<span>PACER</span></div>
-    <nav class="sidebar-nav">
-      <a href="home.html" class="nav-item active"><span class="icon">🏠</span> Home</a>
-      <a href="activity-log.html" class="nav-item"><span class="icon">➕</span> Record</a>
-      <a href="notification.html" class="nav-item"><span class="icon">🔔</span> Notifications</a>
-      <a href="search.html" class="nav-item"><span class="icon">🔍</span> Search</a>
-      <a href="profile.html" class="nav-item"><span class="icon">👤</span> Profile</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <a href="settings.html" class="nav-item"><span class="icon">⚙️</span> Settings</a>
-    </div>
-  </aside>
-
-  <!-- MAIN -->
-  <main class="main-content">
-    <div class="topbar fade-up fade-up-1">
-      <div class="topbar-left">
-        <h1>Hello, Cyril 👋</h1>
-        <p>Pampanga, Davao City · Tue Apr 1</p>
-      </div>
-      <div class="topbar-right">
-        <a href="search.html" class="topbar-icon-btn">🔍</a>
-        <a href="notification.html" class="topbar-icon-btn">🔔</a>
-        <a href="profile.html" class="avatar">
-          <img src="bb88f683-3d84-438d-858a-8c692d721826.jpg" alt="Cyril" onerror="this.style.display='none';this.parentNode.style.background='var(--primary)'" />
-        </a>
-      </div>
-    </div>
-
-    <!-- Welcome Banner -->
-    <div class="welcome-banner card fade-up fade-up-2">
-      <div class="wb-text">
-        <h2>Welcome Back!</h2>
-        <p>Here's your activity summary for today.</p>
-      </div>
-      <div class="wb-stats">
-        <div class="stat-badge">
-          <span class="value">10.01 km</span>
-          <span class="label">Distance</span>
-        </div>
-        <div class="stat-badge">
-          <span class="value">41:24</span>
-          <span class="label">Time (min)</span>
-        </div>
-        <div class="stat-badge accent-badge">
-          <span class="value">689</span>
-          <span class="label">Calories</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Recent Activities -->
-    <div class="section-header fade-up fade-up-3">
-      <h3 class="section-title">Recent Activities</h3>
-      <a href="activity-log.html" class="see-all">See All →</a>
-    </div>
-
-    <div class="activities-list fade-up fade-up-4">
-      <a href="activity-summary.html" class="activity-item">
-        <span class="activity-icon">🏃</span>
-        <div class="activity-info">
-          <div class="activity-title">Run</div>
-          <div class="activity-meta">10.01 km · 41:24 min</div>
-        </div>
-        <span class="activity-arrow">›</span>
-      </a>
-      <a href="activity-summary.html" class="activity-item">
-        <span class="activity-icon">🚴</span>
-        <div class="activity-info">
-          <div class="activity-title">Bike</div>
-          <div class="activity-meta">64 km · 136 min</div>
-        </div>
-        <span class="activity-arrow">›</span>
-      </a>
-    </div>
-
-    <!-- Quick Start -->
-    <div class="quick-start fade-up fade-up-5">
-      <h3 class="section-title">Quick Start</h3>
-      <div class="qs-grid">
-        <a href="start-activity.html" class="qs-card">
-          <span class="qs-icon">🚴</span>
-          <span class="qs-label">Outdoor Cycling</span>
-        </a>
-        <a href="start-activity.html" class="qs-card">
-          <span class="qs-icon">🏃</span>
-          <span class="qs-label">Running</span>
-        </a>
-        <a href="start-activity.html" class="qs-card">
-          <span class="qs-icon">🚶</span>
-          <span class="qs-label">Walking</span>
-        </a>
-      </div>
-    </div>
-  </main>
-
+<body data-nav="home">
+<main>
+<div class="head"><h1 id="hello"></h1><a href="profile.html"><img class="avatar" src="avatar.jpg" alt="Your profile"></a></div>
+<div class="track"><div>Total distance</div><div class="big-num" id="km"></div>
+<div class="stats"><div><span class="num" id="count"></span><small>Activities</small></div><div><span class="num" id="time"></span><small>Total time</small></div></div></div>
+<a class="btn" href="activity-log.html">Start an activity</a>
+<h2>Recent activities</h2>
+<div class="list" id="list"></div>
+</main>
+<script src="app.js"></script>
+<script>
+const a=activities();
+$('#hello').textContent='Hello, '+profile().name.split(' ')[0];
+$('#km').textContent=a.reduce((t,x)=>t+x.km,0).toFixed(1)+' km';
+$('#count').textContent=a.length;$('#time').textContent=clock(a.reduce((t,x)=>t+x.sec,0));
+$('#list').innerHTML=a.slice(0,5).map(row).join('');
+</script>
 </body>
 </html>

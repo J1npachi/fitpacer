@@ -1,84 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fit Pacer — Profile</title>
-  <link rel="stylesheet" href="shared.css" />
-  <link rel="stylesheet" href="profile.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profile | FitPacer</title>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-  <aside class="sidebar">
-    <div class="sidebar-logo">FIT<span>PACER</span></div>
-    <nav class="sidebar-nav">
-      <a href="home.html" class="nav-item"><span class="icon">🏠</span> Home</a>
-      <a href="activity-log.html" class="nav-item"><span class="icon">➕</span> Record</a>
-      <a href="notification.html" class="nav-item"><span class="icon">🔔</span> Notifications</a>
-      <a href="search.html" class="nav-item"><span class="icon">🔍</span> Search</a>
-      <a href="profile.html" class="nav-item active"><span class="icon">👤</span> Profile</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <a href="settings.html" class="nav-item"><span class="icon">⚙️</span> Settings</a>
-    </div>
-  </aside>
-
-  <main class="main-content">
-    <div class="topbar fade-up fade-up-1">
-      <div class="topbar-left">
-        <h1>Profile</h1>
-      </div>
-      <div class="topbar-right">
-        <a href="settings.html" class="topbar-icon-btn" title="Settings">⚙️</a>
-      </div>
-    </div>
-
-    <div class="profile-layout">
-      <!-- Profile Card -->
-      <div class="profile-card card fade-up fade-up-2">
-        <div class="profile-avatar-wrap">
-          <div class="profile-avatar">
-            <img src="bb88f683-3d84-438d-858a-8c692d721826.jpg" alt="Cyril" onerror="this.style.display='none'" />
-          </div>
-          <a href="edit-profile.html" class="edit-avatar-btn">✏️</a>
-        </div>
-        <h2 class="profile-name">Cyril Mandin</h2>
-        <p class="profile-status">🔕 Do not Disturb</p>
-        <a href="edit-profile.html" class="btn btn-outline edit-profile-btn">Edit Profile</a>
-      </div>
-
-      <!-- Stats Grid -->
-      <div class="stats-section fade-up fade-up-3">
-        <h3 class="section-title" style="margin-bottom:18px;">My Stats</h3>
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span class="sc-value">25</span>
-            <span class="sc-label">Runs</span>
-          </div>
-          <div class="stat-card">
-            <span class="sc-value">233</span>
-            <span class="sc-label">km (Running)</span>
-          </div>
-          <div class="stat-card">
-            <span class="sc-value">24.42h</span>
-            <span class="sc-label">Running Time</span>
-          </div>
-          <div class="stat-card accent-card">
-            <span class="sc-value">16</span>
-            <span class="sc-label">Cycling</span>
-          </div>
-          <div class="stat-card accent-card">
-            <span class="sc-value">512</span>
-            <span class="sc-label">km (Cycling)</span>
-          </div>
-          <div class="stat-card accent-card">
-            <span class="sc-value">17.23h</span>
-            <span class="sc-label">Cycling Time</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
+<body data-nav="user">
+<main>
+<div class="center"><img class="avatar big" src="avatar.jpg" alt="Profile photo"><h1 id="name"></h1></div>
+<a class="btn alt" href="edit-profile.html">Edit profile</a>
+<h2>My stats</h2><div class="list" id="stats"></div>
+<h2>Account</h2><div class="list"><a class="row" href="settings.html"><span class="grow">Settings</span>›</a></div>
+</main>
+<script src="app.js"></script>
+<script>
+$('#name').textContent=profile().name;
+$('#stats').innerHTML=['Run','Ride','Walk'].map(t=>{const a=activities().filter(x=>x.type===t);return `<div class="row">${icon(t)}<span class="grow"><b>${t}</b><span class="muted">${a.length} recorded, ${clock(a.reduce((s,x)=>s+x.sec,0))}</span></span><b>${a.reduce((s,x)=>s+x.km,0).toFixed(1)} km</b></div>`}).join('');
+</script>
 </body>
 </html>

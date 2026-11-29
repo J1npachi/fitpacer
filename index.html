@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Log in | FitPacer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="auth">
+<header class="track"><div class="brand">FITPACER</div><h1>Track every step.<br>Own every mile.</h1><p>Record your runs, rides and walks.</p></header>
+<section>
+<h1>Log in</h1>
+<form id="f">
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+<label for="pw">Password</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" minlength="8" required><button type="button">Show</button></div>
+<p><a href="forgot.html">Forgot password?</a></p>
+<button class="btn">Log in</button>
+</form>
+<p>New here? <a href="signup.html">Create an account</a></p>
+<p class="muted">Demo version: any email and an 8-character password will work.</p>
+</section>
+</div>
+<script src="app.js"></script>
+<script>$('#f').onsubmit=e=>{e.preventDefault();location.href='home.html'}</script>
+</body>
+</html>

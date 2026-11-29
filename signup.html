@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign up | FitPacer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="auth">
+<header class="track"><div class="brand">FITPACER</div><h1>Track every step.<br>Own every mile.</h1><p>Record your runs, rides and walks.</p></header>
+<section>
+<h1>Create account</h1>
+<form id="f">
+<label for="name">Name</label><input id="name" autocomplete="name" required>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+<label for="pw">Password (at least 8 characters)</label><div class="pw"><input id="pw" type="password" autocomplete="new-password" minlength="8" required><button type="button">Show</button></div>
+<label for="pw2">Confirm password</label><div class="pw"><input id="pw2" type="password" autocomplete="new-password" minlength="8" required><button type="button">Show</button></div>
+<p class="msg bad" id="msg" role="alert"></p>
+<button class="btn">Create account</button>
+</form>
+<p>Already have an account? <a href="login.html">Log in</a></p>
+<p class="muted">Demo version: your name and email stay on this device. Your password is not saved.</p>
+</section>
+</div>
+<script src="app.js"></script>
+<script>$('#f').onsubmit=e=>{e.preventDefault();if($('#pw').value!==$('#pw2').value){$('#msg').textContent='Passwords do not match. Type them again.';return}store.set('profile',{name:$('#name').value.trim(),email:$('#email').value});location.href='home.html'}</script>
+</body>
+</html>

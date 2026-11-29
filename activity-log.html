@@ -1,86 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fit Pacer — Record Activity</title>
-  <link rel="stylesheet" href="shared.css" />
-  <link rel="stylesheet" href="activity-log.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Record | FitPacer</title>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-  <aside class="sidebar">
-    <div class="sidebar-logo">FIT<span>PACER</span></div>
-    <nav class="sidebar-nav">
-      <a href="home.html" class="nav-item"><span class="icon">🏠</span> Home</a>
-      <a href="activity-log.html" class="nav-item active"><span class="icon">➕</span> Record</a>
-      <a href="notification.html" class="nav-item"><span class="icon">🔔</span> Notifications</a>
-      <a href="search.html" class="nav-item"><span class="icon">🔍</span> Search</a>
-      <a href="profile.html" class="nav-item"><span class="icon">👤</span> Profile</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <a href="settings.html" class="nav-item"><span class="icon">⚙️</span> Settings</a>
-    </div>
-  </aside>
-
-  <main class="main-content">
-    <div class="topbar fade-up fade-up-1">
-      <div class="topbar-left">
-        <h1>Record Activity</h1>
-        <p>Choose an activity to begin tracking</p>
-      </div>
-    </div>
-
-    <div class="activity-select fade-up fade-up-2">
-      <p class="select-hint">Select one activity to start:</p>
-
-      <div class="activity-option" onclick="selectActivity(this, 'Outdoor Cycling')">
-        <div class="ao-icon">🚴</div>
-        <div class="ao-info">
-          <div class="ao-title">Outdoor Cycling</div>
-          <div class="ao-meta">Track speed, distance & route</div>
-        </div>
-        <div class="ao-check">
-          <div class="check-circle"></div>
-        </div>
-      </div>
-
-      <div class="activity-option" onclick="selectActivity(this, 'Running')">
-        <div class="ao-icon">🏃</div>
-        <div class="ao-info">
-          <div class="ao-title">Running</div>
-          <div class="ao-meta">Track pace, distance & calories</div>
-        </div>
-        <div class="ao-check">
-          <div class="check-circle"></div>
-        </div>
-      </div>
-
-      <div class="activity-option" onclick="selectActivity(this, 'Walking')">
-        <div class="ao-icon">🚶</div>
-        <div class="ao-info">
-          <div class="ao-title">Walking</div>
-          <div class="ao-meta">Track steps, time & distance</div>
-        </div>
-        <div class="ao-check">
-          <div class="check-circle"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="start-row fade-up fade-up-3">
-      <a href="start-activity.html" class="btn btn-primary start-btn" id="startBtn">
-        Start Activity
-      </a>
-    </div>
-  </main>
-
-  <script>
-    function selectActivity(el, name) {
-      document.querySelectorAll('.activity-option').forEach(o => o.classList.remove('selected'));
-      el.classList.add('selected');
-      document.getElementById('startBtn').textContent = `Start ${name}`;
-    }
-  </script>
+<body data-nav="record">
+<main>
+<h1>Record</h1>
+<p class="muted">Choose an activity.</p>
+<form id="f" style="margin-top:16px"><fieldset class="choices" id="c" aria-label="Activity type"></fieldset><button class="btn" id="go">Start run</button></form>
+</main>
+<script src="app.js"></script>
+<script>
+$('#c').innerHTML=[['Run','Running'],['Ride','Outdoor cycling'],['Walk','Walking']].map(([v,t],i)=>`<label><input type="radio" name="t" value="${v}"${i?'':' checked'}>${icon(v)}<b>${t}</b></label>`).join('');
+$('#c').onchange=e=>$('#go').textContent='Start '+e.target.value.toLowerCase();
+$('#f').onsubmit=e=>{e.preventDefault();if(store.get('live')&&!confirm('Discard the activity in progress and start a new one?'))return location.href='start-activity.html';store.set('live',{type:new FormData(e.target).get('t'),sec:0,since:Date.now(),km:0,path:[]});location.href='start-activity.html'};
+</script>
 </body>
 </html>

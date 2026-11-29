@@ -1,101 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fit Pacer — Start Activity</title>
-  <link rel="stylesheet" href="shared.css" />
-  <link rel="stylesheet" href="start-activity.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Activity in progress | FitPacer</title>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-  <aside class="sidebar">
-    <div class="sidebar-logo">FIT<span>PACER</span></div>
-    <nav class="sidebar-nav">
-      <a href="home.html" class="nav-item"><span class="icon">🏠</span> Home</a>
-      <a href="activity-log.html" class="nav-item active"><span class="icon">➕</span> Record</a>
-      <a href="notification.html" class="nav-item"><span class="icon">🔔</span> Notifications</a>
-      <a href="search.html" class="nav-item"><span class="icon">🔍</span> Search</a>
-      <a href="profile.html" class="nav-item"><span class="icon">👤</span> Profile</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <a href="settings.html" class="nav-item"><span class="icon">⚙️</span> Settings</a>
-    </div>
-  </aside>
-
-  <main class="main-content">
-    <div class="page-header fade-up fade-up-1">
-      <a href="activity-log.html" class="back-btn">←</a>
-      <h1 class="page-title">Start Activity</h1>
-      <div class="view-tabs">
-        <a href="map.html" class="tab-btn">Map</a>
-        <button class="tab-btn active">Stopwatch</button>
-      </div>
-    </div>
-
-    <div class="activity-tracker fade-up fade-up-2">
-      <!-- Time Card -->
-      <div class="tracker-card card">
-        <div class="tracker-label">Time</div>
-        <div class="tracker-time" id="timerDisplay">00:00:00</div>
-        <div class="speed-section">
-          <div class="speed-value" id="speedVal">0</div>
-          <div class="speed-sub">Top speed: <span id="topSpeedVal">0</span> km/h</div>
-          <div class="speed-avg">Average: <span id="avgVal">0</span></div>
-        </div>
-      </div>
-
-      <!-- Distance Card -->
-      <div class="tracker-card card">
-        <div class="tracker-label">Distance</div>
-        <div class="tracker-dist" id="distDisplay">00.00</div>
-        <div class="tracker-unit">Kilometers</div>
-      </div>
-    </div>
-
-    <!-- Stop Button -->
-    <div class="control-row fade-up fade-up-3">
-      <button class="stop-btn" id="stopBtn" onclick="toggleActivity()">
-        <span id="stopIcon">⏹</span>
-      </button>
-      <p class="control-hint" id="controlHint">Tap to stop activity</p>
-    </div>
-  </main>
-
-  <script>
-    let running = false;
-    let seconds = 0;
-    let interval = null;
-
-    function toggleActivity() {
-      if (!running) {
-        running = true;
-        document.getElementById('stopBtn').classList.add('active');
-        document.getElementById('stopIcon').textContent = '⏹';
-        document.getElementById('controlHint').textContent = 'Tap to stop activity';
-        interval = setInterval(() => {
-          seconds++;
-          updateTimer();
-        }, 1000);
-      } else {
-        running = false;
-        clearInterval(interval);
-        document.getElementById('stopBtn').classList.remove('active');
-        document.getElementById('stopIcon').textContent = '▶';
-        document.getElementById('controlHint').textContent = 'Tap to resume';
-        setTimeout(() => { window.location.href = 'activity-summary.html'; }, 300);
-      }
-    }
-
-    function updateTimer() {
-      const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
-      const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
-      const s = (seconds % 60).toString().padStart(2, '0');
-      document.getElementById('timerDisplay').textContent = `${h}:${m}:${s}`;
-    }
-
-    // Auto-start on load
-    toggleActivity();
-  </script>
+<body data-nav="record">
+<main>
+<div class="head"><h1 id="title">Activity</h1></div>
+<div class="tabs"><button id="t1" aria-pressed="true">Stopwatch</button><button id="t2" aria-pressed="false">Route</button></div>
+<div class="track center"><div>Time</div><div class="big-num" id="time">00:00:00</div>
+<div class="stats" style="grid-template-columns:1fr 1fr"><div><span class="num" id="km">0.00</span><small>Kilometers</small></div><div><span class="num" id="speed">0.0</span><small>Average km/h</small></div></div></div>
+<svg class="route" id="route" viewBox="0 0 100 100" role="img" aria-label="Your recorded route" hidden><polyline vector-effect="non-scaling-stroke"/></svg>
+<p class="msg muted" id="gps">Waiting for location. Allow location access to measure distance.</p>
+<button class="btn" id="pause">Pause</button>
+<button class="btn alt" id="end">Finish and save</button>
+</main>
+<script src="app.js"></script>
+<script>
+let live=store.get('live');
+if(!live)location.replace('activity-log.html');else{
+const secs=()=>live.sec+(live.since?Math.floor((Date.now()-live.since)/1000):0);
+const dist=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])*r/2),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371};
+let last=null;
+function draw(){
+ const s=secs();$('#time').textContent=clock(s);$('#km').textContent=live.km.toFixed(2);
+ $('#speed').textContent=s?(live.km/(s/3600)).toFixed(1):'0.0';
+ $('#pause').textContent=live.since?'Pause':'Resume';
+ const p=live.path;if(p.length>1){const k=Math.cos(p[0][0]*Math.PI/180),x=p.map(q=>q[1]*k),y=p.map(q=>-q[0]),mx=Math.min(...x),my=Math.min(...y),m=Math.max(Math.max(...x)-mx,Math.max(...y)-my)||1;
+ $('#route polyline').setAttribute('points',p.map((_,i)=>`${5+(x[i]-mx)/m*90},${5+(y[i]-my)/m*90}`).join(' '))}
+}
+$('#title').textContent=live.type+' in progress';
+if(navigator.geolocation)navigator.geolocation.watchPosition(g=>{
+ const {latitude:a,longitude:o,accuracy}=g.coords;if(accuracy>50)return;
+ $('#gps').textContent='Location on. Keep this screen open while you move.';
+ if(!live.since){last=null;return}
+ const q=[a,o];if(!last){last=q;live.path.push(q)}else{const d=dist(last,q);if(d>0.005){live.km+=d;last=q;live.path.push(q)}}
+ store.set('live',live);draw();
+},()=>$('#gps').textContent='Location is off, so only time is recorded.',{enableHighAccuracy:true});
+else $('#gps').textContent='This browser has no location, so only time is recorded.';
+$('#pause').onclick=()=>{if(live.since){live.sec=secs();live.since=0}else live.since=Date.now();last=null;store.set('live',live);draw()};
+$('#end').onclick=()=>{const id=Date.now();store.set('activities',[{id,type:live.type,km:live.km,sec:secs()},...activities()]);store.del('live');location.href='activity-summary.html?id='+id};
+const tab=r=>{$('#route').toggleAttribute('hidden',!r);$('#t1').setAttribute('aria-pressed',!r);$('#t2').setAttribute('aria-pressed',r)};
+$('#t1').onclick=()=>tab(false);$('#t2').onclick=()=>tab(true);
+if(location.hash==='#route')tab(true);
+draw();setInterval(draw,1000);}
+</script>
 </body>
 </html>

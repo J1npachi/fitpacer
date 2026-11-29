@@ -1,127 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fit Pacer — Settings</title>
-  <link rel="stylesheet" href="shared.css" />
-  <link rel="stylesheet" href="settings.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settings | FitPacer</title>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-  <aside class="sidebar">
-    <div class="sidebar-logo">FIT<span>PACER</span></div>
-    <nav class="sidebar-nav">
-      <a href="home.html" class="nav-item"><span class="icon">🏠</span> Home</a>
-      <a href="activity-log.html" class="nav-item"><span class="icon">➕</span> Record</a>
-      <a href="notification.html" class="nav-item"><span class="icon">🔔</span> Notifications</a>
-      <a href="search.html" class="nav-item"><span class="icon">🔍</span> Search</a>
-      <a href="profile.html" class="nav-item"><span class="icon">👤</span> Profile</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <a href="settings.html" class="nav-item active"><span class="icon">⚙️</span> Settings</a>
-    </div>
-  </aside>
-
-  <main class="main-content">
-    <div class="page-header fade-up fade-up-1">
-      <a href="home.html" class="back-btn">←</a>
-      <h1 class="page-title">Settings</h1>
-    </div>
-
-    <!-- Premium Banner -->
-    <div class="premium-banner card fade-up fade-up-2">
-      <div class="prem-text">
-        <div class="prem-title">⭐ Premium Membership</div>
-        <div class="prem-sub">Upgrade for more features</div>
-      </div>
-      <button class="btn btn-outline prem-btn" onclick="window.location.href='premium.html'">Upgrade</button>
-    </div>
-
-    <!-- Settings Section -->
-    <div class="settings-section card fade-up fade-up-3">
-      <h3 class="settings-group-title">Settings</h3>
-      <div class="settings-list">
-        <a href="edit-profile.html" class="settings-item">
-          <span class="si-icon">👤</span>
-          <span class="si-label">Profile</span>
-          <span class="si-arrow">→</span>
-        </a>
-        <div class="settings-item" onclick="toggleDark()">
-          <span class="si-icon">🌙</span>
-          <span class="si-label">Dark Mode</span>
-          <div class="toggle-switch" id="darkToggle">
-            <div class="toggle-knob"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- More Section -->
-    <div class="settings-section card fade-up fade-up-4">
-      <h3 class="settings-group-title">More</h3>
-      <div class="settings-list">
-        <a href="#" class="settings-item" onclick="showRateModal()">
-          <span class="si-icon">⭐</span>
-          <span class="si-label">Rate Us</span>
-          <span class="si-arrow">→</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Log Out -->
-    <div class="logout-row fade-up fade-up-5">
-      <a href="logout.html" class="logout-link">
-        <span>Log Out</span>
-        <span class="logout-icon">→</span>
-      </a>
-    </div>
-  </main>
-
-  <!-- Rate Us Modal (overlay) -->
-  <div class="modal-overlay" id="rateModal" onclick="closeModal(event)">
-    <div class="modal-box">
-      <div class="rate-emoji">😍</div>
-      <h2 class="rate-title">Rate Our App</h2>
-      <p class="rate-desc">If you enjoy using this app, would you mind taking a moment to rate it?<br/><strong>Thanks for your Support!</strong></p>
-      <div class="stars" id="starRow">
-        <span class="star active" onclick="rate(1)">★</span>
-        <span class="star active" onclick="rate(2)">★</span>
-        <span class="star active" onclick="rate(3)">★</span>
-        <span class="star" onclick="rate(4)">★</span>
-        <span class="star" onclick="rate(5)">★</span>
-      </div>
-      <div class="modal-btns">
-        <button class="btn btn-outline" onclick="closeRateModal()">Maybe Later</button>
-        <button class="btn btn-primary" onclick="closeRateModal()">Submit</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    let darkOn = false;
-    function toggleDark() {
-      darkOn = !darkOn;
-      document.getElementById('darkToggle').classList.toggle('on', darkOn);
-    }
-
-    function showRateModal() {
-      document.getElementById('rateModal').classList.add('visible');
-    }
-    function closeRateModal() {
-      document.getElementById('rateModal').classList.remove('visible');
-    }
-    function closeModal(e) {
-      if (e.target.id === 'rateModal') closeRateModal();
-    }
-
-    let currentRating = 3;
-    function rate(n) {
-      currentRating = n;
-      document.querySelectorAll('.star').forEach((s, i) => {
-        s.classList.toggle('active', i < n);
-      });
-    }
-  </script>
+<body data-nav="user">
+<main>
+<h1>Settings</h1>
+<div class="list" style="margin-top:16px">
+<a class="row" href="edit-profile.html"><span class="grow">Edit profile</span>›</a>
+<button class="row" id="dark" role="switch"><span class="grow">Dark mode</span><b id="state"></b></button>
+<a class="row" href="premium.html"><span class="grow">Premium</span>›</a>
+<button class="row" id="rate"><span class="grow">Rate the app</span>›</button>
+<a class="row" href="logout.html"><span class="grow">Log out</span>›</a>
+</div>
+<p class="msg" id="msg" role="status"></p>
+<dialog id="d" aria-label="Rate FitPacer"><h1>Rate FitPacer</h1><div class="stars" id="stars"></div><button class="btn" id="send">Save rating</button><button class="btn alt" id="later">Maybe later</button></dialog>
+</main>
+<script src="app.js"></script>
+<script>
+const paint=()=>{const on=store.get('dark',false);document.documentElement.dataset.theme=on?'dark':'';$('#state').textContent=on?'On':'Off';$('#dark').setAttribute('aria-checked',on)};
+$('#dark').onclick=()=>{store.set('dark',!store.get('dark',false));paint()};paint();
+let n=store.get('rating',0);
+const stars=()=>{$('#stars').innerHTML=[1,2,3,4,5].map(i=>`<button class="${i<=n?'on':''}" data-n="${i}" aria-label="${i} stars">★</button>`).join('')};
+$('#stars').onclick=e=>{if(e.target.dataset.n){n=+e.target.dataset.n;stars()}};
+$('#rate').onclick=()=>{stars();$('#d').showModal()};$('#later').onclick=()=>$('#d').close();
+$('#send').onclick=()=>{store.set('rating',n);$('#d').close();$('#msg').textContent='Rating saved on this device.'};
+</script>
 </body>
 </html>
